@@ -1,19 +1,19 @@
 {% extends "layout.twig" %}
 
 {% block body %}
-{{ header|raw }}
+{% include 'partials/header.twig' %}
 
 <div class="mx-auto flex">
 
     <main class="flex-1 min-w-0 px-6 lg:px-10 py-10">
 
 {% if hero %}
-        {{ hero.render()|raw }}
+        {% include 'widgets/' ~ hero.type ~ '.twig' with {elastic: hero.elastic} only %}
 {% endif %}
 
         <div class="mt-8 space-y-6">
-{% for widget in blocs %}
-            {{ widget.render()|raw }}
+{% for bloc in blocs %}
+            {% include 'widgets/' ~ bloc.type ~ '.twig' with bloc only %}
 {% endfor %}
         </div>
 
@@ -23,5 +23,5 @@
 
 </div>
 
-{{ footer|raw }}
+{% include 'partials/footer.twig' %}
 {% endblock %}

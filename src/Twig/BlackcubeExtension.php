@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Blackcube\DemoSlim\Twig;
+
+use Blackcube\FileProvider\CacheFile;
+use Blackcube\Ssr\Helpers\Quill;
+use Twig\Extension\AbstractExtension;
+use Twig\TwigFilter;
+use Twig\TwigFunction;
+
+final class BlackcubeExtension extends AbstractExtension
+{
+    public function getFunctions(): array
+    {
+        return [
+            new TwigFunction('cache_file_scale', function (?string $path, int $width): string {
+                if ($path === null || $path === '') {
+                    return '';
+                }
+                return (string) CacheFile::from($path)->scale($width);
+            }),
+            new TwigFunction('cache_file_svg', function (?string $path, array $attrs = []): string {
+                if ($path === null || $path === '') {
+                    return '';
+                }
+                return CacheFile::from($path)->svg($attrs);
+            }, ['is_safe' => ['html']]),
+        ];
+    }
+
+    public function getFilters(): array
+    {
+        return [
+            new TwigFilter('quill_clean', function (?string $html): string {
+                return Quill::cleanHtml($html) ?? '';
+            }, ['is_safe' => ['html']]),
+        ];
+    }
+}

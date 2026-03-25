@@ -139,6 +139,8 @@ return [
 
     // Twig
     Twig::class => function () {
-        return Twig::create(dirname(__DIR__) . '/templates');
+        $twig = Twig::create(dirname(__DIR__) . '/templates');
+        $twig->getEnvironment()->addExtension(new \Blackcube\DemoSlim\Twig\BlackcubeExtension());
+        return $twig;
     },
 ];

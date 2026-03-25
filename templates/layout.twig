@@ -34,6 +34,10 @@
             <meta name="twitter:card" content="{{ xeo.twitter.type }}">
         {% endif %}
 
+        {% if ogUrl is defined and ogUrl %}
+            <meta property="og:url" content="{{ ogUrl }}">
+        {% endif %}
+
         {% if xeo.canonicalLink %}
             <link rel="canonical" href="{{ xeo.canonicalLink.href }}">
         {% endif %}

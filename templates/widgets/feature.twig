@@ -1,0 +1,14 @@
+{% set iconSvg = elastic.icon is defined and elastic.icon ? cache_file_svg(elastic.icon, {class: 'w-5 h-5 text-primary-700 dark:text-primary-400'}) : '' %}
+<div class="p-6 rounded-xl border border-secondary-200 dark:border-secondary-700 hover:border-primary-300 dark:hover:border-primary-600 transition-colors">
+    {% if iconSvg %}
+    <div class="w-10 h-10 rounded-lg bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center mb-4">
+        {{ iconSvg }}
+    </div>
+    {% endif %}
+    {% if elastic.title is defined and elastic.title %}
+    <h3 class="text-lg font-semibold text-primary-900 dark:text-white mb-2">{{ elastic.title }}</h3>
+    {% endif %}
+    {% if elastic.description is defined and elastic.description %}
+    <p class="text-secondary-600 dark:text-secondary-400 text-sm leading-relaxed">{{ elastic.description }}</p>
+    {% endif %}
+</div>
