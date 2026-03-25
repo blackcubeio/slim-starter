@@ -1,0 +1,84 @@
+{
+    "name": "blackcube/demo-slim",
+    "description": "Blackcube CMS demonstration application on SLIM",
+    "keywords": [
+        "cms",
+        "demo",
+        "blackcube",
+        "slim"
+    ],
+    "type": "project",
+    "license": "BSD-3-Clause",
+    "readme": "README.md",
+    "homepage": "https://github.com/blackcubeio/demo-slim",
+    "support": {
+        "issues": "https://github.com/blackcubeio/demo-slim/issues",
+        "source": "https://github.com/blackcubeio/demo-slim"
+    },
+    "authors": [
+        {
+            "name": "Philippe Gaultier",
+            "email": "philippe@blackcube.io"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../injector",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../magic-compose",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../active-record",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../fileprovider",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../dcore",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../ssr",
+            "options": { "symlink": true }
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "blackcube/ssr": "@dev",
+        "php-di/php-di": "^7.1",
+        "vlucas/phpdotenv": "^5.6",
+        "slim/psr7": "^1.8",
+        "slim/slim": "^4.15",
+        "slim/twig-view": "^3.4",
+        "yiisoft/db-mysql": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Blackcube\\DemoSlim\\": "src"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-devel": "1.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+        }
+    }
+}

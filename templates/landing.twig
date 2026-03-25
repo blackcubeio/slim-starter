@@ -1,0 +1,21 @@
+{% extends "layout.twig" %}
+
+{% block body %}
+{{ header|raw }}
+
+<main class="mx-auto max-w-screen-xl px-6 lg:px-10 py-10">
+
+{% if hero %}
+    {{ hero.render()|raw }}
+{% endif %}
+
+    <div class="mt-8 space-y-6">
+{% for widget in blocs %}
+        {{ widget.render()|raw }}
+{% endfor %}
+    </div>
+
+</main>
+
+{{ footer|raw }}
+{% endblock %}

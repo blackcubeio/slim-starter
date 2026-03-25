@@ -1,0 +1,15 @@
+.idea
+*.iml
+.claude
+vendor
+composer.lock
+tests/_output/*
+.DS_Store
+.env
+.env.*
+config/.merge-plan.php
+node_modules
+package-lock.json
+composer.lock
+www/assets
+runtime/

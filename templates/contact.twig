@@ -1,0 +1,27 @@
+{% extends "layout.twig" %}
+
+{% block body %}
+{{ header|raw }}
+
+<div class="mx-auto flex">
+
+    <main class="flex-1 min-w-0 px-6 lg:px-10 py-10">
+
+{% if hero %}
+        {{ hero.render()|raw }}
+{% endif %}
+
+        <div class="mt-8 space-y-6">
+{% for widget in blocs %}
+            {{ widget.render()|raw }}
+{% endfor %}
+        </div>
+
+    </main>
+
+    <aside class="hidden xl:block w-56 shrink-0"></aside>
+
+</div>
+
+{{ footer|raw }}
+{% endblock %}
