@@ -15,7 +15,6 @@ use Blackcube\Ssr\SlimSsrRoutingMiddleware;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Slim\Views\Twig;
-use Yiisoft\Aliases\Aliases;
 use Yiisoft\Cache\ArrayCache;
 use Yiisoft\Cache\Cache;
 use Yiisoft\Cache\CacheInterface;
@@ -25,33 +24,14 @@ use Yiisoft\Db\Mysql\Connection;
 use Yiisoft\Db\Mysql\Driver;
 use Yiisoft\Injector\Injector;
 
+use function DI\autowire;
+
 return [
     // PSR-17 factories
-    ResponseFactoryInterface::class => function () {
-        return new \Slim\Psr7\Factory\ResponseFactory();
-    },
-    \Psr\Http\Message\StreamFactoryInterface::class => function () {
-        return new \Slim\Psr7\Factory\StreamFactory();
-    },
-    \Psr\Http\Message\UriFactoryInterface::class => function () {
-        return new \Slim\Psr7\Factory\UriFactory();
-    },
-    \Psr\Http\Message\ServerRequestFactoryInterface::class => function () {
-        return new \Slim\Psr7\Factory\ServerRequestFactory();
-    },
-
-    // Aliases
-    Aliases::class => function () {
-        return new Aliases([
-            '@root' => dirname(__DIR__),
-            '@src' => '@root/src',
-            '@handlers' => '@src/Handlers',
-            '@public' => '@root/www',
-            '@assets' => '@public/assets',
-            '@assetsUrl' => '/assets',
-            '@runtime' => '@root/runtime',
-        ]);
-    },
+    ResponseFactoryInterface::class => autowire(\Slim\Psr7\Factory\ResponseFactory::class),
+    \Psr\Http\Message\StreamFactoryInterface::class => autowire(\Slim\Psr7\Factory\StreamFactory::class),
+    \Psr\Http\Message\UriFactoryInterface::class => autowire(\Slim\Psr7\Factory\UriFactory::class),
+    \Psr\Http\Message\ServerRequestFactoryInterface::class => autowire(\Slim\Psr7\Factory\ServerRequestFactory::class),
 
     // Database
     ConnectionInterface::class => function () {
@@ -80,62 +60,43 @@ return [
     },
 
     // JSON-LD builder
-    JsonLdBuilderInterface::class => function () {
-        return new JsonLdBuilder();
-    },
+    JsonLdBuilderInterface::class => autowire(JsonLdBuilder::class),
 
     // Route provider (handler registry)
-    RouteProviderInterface::class => function (ContainerInterface $c) {
-        return new HandlerRegistry(
-            aliases: $c->get(Aliases::class),
-            cache: $c->get(CacheInterface::class),
-            scanAttributes: true,
-            scanAliases: ['@handlers'],
-        );
-    },
+    RouteProviderInterface::class => autowire(HandlerRegistry::class)
+        ->constructorParameter('scanAttributes', true)
+        ->constructorParameter('scanAliases', [dirname(__DIR__) . '/src/Handlers']),
 
     // SSR routing middleware
+    SlimSsrRoutingMiddleware::class => autowire()
+        ->constructorParameter('jsonLdBuilder', DI\get(JsonLdBuilderInterface::class)),
     SsrRoutingMiddlewareInterface::class => function (ContainerInterface $c) {
-        return (new SlimSsrRoutingMiddleware(
-            $c->get(Injector::class),
-            $c->get(RouteProviderInterface::class),
-            $c->get(JsonLdBuilderInterface::class),
-        ))
-        ->withExcludedPrefixes('api/')
-        ->withXeo()
-        ->withMdAlternate();
+        return $c->get(SlimSsrRoutingMiddleware::class)
+            ->withExcludedPrefixes('api/')
+            ->withXeo()
+            ->withMdAlternate();
     },
 
     // FileProvider
-    FileProvider::class => function (ContainerInterface $c) {
-        return new FileProvider(
-            aliases: $c->get(Aliases::class),
-            filesystems: [
-                '@blfs' => [
-                    'type' => 'local',
-                    'path' => '@root/data',
-                ],
-                '@bltmp' => [
-                    'type' => 'local',
-                    'path' => '@runtime/tmp',
-                ],
+    FileProvider::class => autowire()
+        ->constructorParameter('filesystems', [
+            '@blfs' => [
+                'type' => 'local',
+                'path' => dirname(__DIR__) . '/data',
             ],
-            defaultAlias: '@blfs',
-        );
-    },
+            '@bltmp' => [
+                'type' => 'local',
+                'path' => dirname(__DIR__) . '/runtime/tmp',
+            ],
+        ])
+        ->constructorParameter('defaultAlias', '@blfs'),
 
-    FileProviderInterface::class => function (ContainerInterface $c) {
-        return $c->get(FileProvider::class);
-    },
+    FileProviderInterface::class => DI\get(FileProvider::class),
 
-    CacheFile::class => function (ContainerInterface $c) {
-        return new CacheFile(
-            fileProvider: $c->get(FileProvider::class),
-            aliases: $c->get(Aliases::class),
-            cachePath: '@assets',
-            cacheUrl: '@assetsUrl',
-        );
-    },
+    // CacheFile
+    CacheFile::class => autowire()
+        ->constructorParameter('cachePath', dirname(__DIR__) . '/www/assets')
+        ->constructorParameter('cacheUrl', '/assets'),
 
     // Twig
     Twig::class => function () {
