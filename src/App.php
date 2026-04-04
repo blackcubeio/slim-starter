@@ -37,6 +37,16 @@ final class App
             && $this->getDbDatabase() !== null;
     }
 
+    public function getDbDsn(): string
+    {
+        return sprintf('%s:host=%s;dbname=%s;port=%d',
+            $this->getDbDriver(),
+            $this->getDbHost(),
+            $this->getDbDatabase(),
+            $this->getDbPort()
+        );
+    }
+
     public function getDbDriver(): string
     {
         return $this->getString('DB_DRIVER', 'mysql');

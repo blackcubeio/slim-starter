@@ -13,14 +13,17 @@ use Psr\Container\ContainerInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Slim\Views\Twig;
 use Yiisoft\Db\Cache\SchemaCache;
-use Yiisoft\Cache\ArrayCache;
 use Yiisoft\Db\Connection\ConnectionInterface;
 use Yiisoft\Db\Mysql\Connection;
 use Yiisoft\Db\Mysql\Driver;
 
 use function DI\autowire;
+use function DI\create;
+use function DI\get;
 
-// Blackcube base definitions (cache, injector, json-ld, handler registry, middleware, fileprovider)
+$appEnvironment = App::env();
+
+// Blackcube base definitions
 $blackcube = require dirname(__DIR__) . '/vendor/blackcube/ssr/config/slim/definitions.php';
 
 // App-specific overrides
@@ -32,25 +35,25 @@ $app = [
     \Psr\Http\Message\ServerRequestFactoryInterface::class => autowire(\Slim\Psr7\Factory\ServerRequestFactory::class),
 
     // Database
-    ConnectionInterface::class => function () {
-        $dsn = sprintf(
-            '%s:host=%s;dbname=%s;port=%d',
-            App::env()->getDbDriver(),
-            App::env()->getDbHost(),
-            App::env()->getDbDatabase(),
-            App::env()->getDbPort(),
-        );
-        $pdoDriver = new Driver($dsn, App::env()->getDbUser(), App::env()->getDbPassword());
-        $pdoDriver->charset('UTF8MB4');
-        return new Connection($pdoDriver, new SchemaCache(new ArrayCache()));
-    },
+    Driver::class => create()
+        ->constructor(
+            $appEnvironment->getDbDsn(),
+            $appEnvironment->getDbUser(),
+            $appEnvironment->getDbPassword(),
+        )
+        ->method('charset', 'UTF8MB4'),
+    SchemaCache::class => autowire()
+        ->constructorParameter('psrCache', get(\Yiisoft\Cache\ArrayCache::class)),
+    ConnectionInterface::class => autowire(Connection::class)
+        ->constructorParameter('driver', get(Driver::class))
+        ->constructorParameter('schemaCache', get(SchemaCache::class)),
 
-    // Handler registry — override scanAliases
+    // Handler registry
     RouteProviderInterface::class => autowire(HandlerRegistry::class)
         ->constructorParameter('scanAttributes', true)
         ->constructorParameter('scanAliases', [dirname(__DIR__) . '/src/Handlers']),
 
-    // SSR middleware — override excludedPrefixes
+    // SSR middleware
     SsrRoutingMiddlewareInterface::class => function (ContainerInterface $c) {
         return $c->get(SlimSsrRoutingMiddleware::class)
             ->withExcludedPrefixes('api/')
@@ -58,7 +61,7 @@ $app = [
             ->withMdAlternate();
     },
 
-    // FileProvider — override paths
+    // FileProvider
     FileProvider::class => autowire()
         ->constructorParameter('filesystems', [
             '@blfs' => ['type' => 'local', 'path' => dirname(__DIR__) . '/data'],
@@ -66,7 +69,7 @@ $app = [
         ])
         ->constructorParameter('defaultAlias', '@blfs'),
 
-    // CacheFile — override paths
+    // CacheFile
     CacheFile::class => autowire()
         ->constructorParameter('cachePath', dirname(__DIR__) . '/www/assets')
         ->constructorParameter('cacheUrl', '/assets'),
@@ -79,5 +82,4 @@ $app = [
     },
 ];
 
-// App overrides base (later definitions win in PHP-DI)
 return array_merge($blackcube, $app);
