@@ -1,7 +1,7 @@
 <div class="flex flex-wrap gap-8">
 {% for elastic in elastics %}
     <div class="w-full md:w-[calc(50%-1rem)]">
-        {% include 'widgets/feature.twig' with {elastic: elastic} only %}
+        {% include 'widgets/feature.twig' with {elastic: elastic, locale: locale|default('en')} only %}
     </div>
 {% endfor %}
 </div>

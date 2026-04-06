@@ -15,7 +15,7 @@
     </div>
 {% endif %}
 {% else %}
-    <p class="text-xl font-bold text-primary-900 dark:text-white tracking-tight mb-6">Questions fr&eacute;quentes</p>
+    <p class="text-xl font-bold text-primary-900 dark:text-white tracking-tight mb-6">{{ (locale|default('en')) == 'fr' ? 'Questions fr&eacute;quentes' : 'Frequently asked questions' }}</p>
 {% endif %}
     <div class="divide-y divide-secondary-200 dark:divide-secondary-700">
 {% for elastic in elastics %}

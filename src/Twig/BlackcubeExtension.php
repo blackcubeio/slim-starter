@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Blackcube\DemoSlim\Twig;
 
+use Blackcube\DemoSlim\Helpers\ContentHelper;
 use Blackcube\FileProvider\CacheFile;
 use Blackcube\Ssr\Helpers\Quill;
 use Twig\Extension\AbstractExtension;
@@ -27,6 +28,12 @@ final class BlackcubeExtension extends AbstractExtension
                 }
                 return CacheFile::from($path)->svg($attrs);
             }, ['is_safe' => ['html']]),
+            new TwigFunction('resolve_route', function (?string $route): ?string {
+                if ($route === null || $route === '') {
+                    return null;
+                }
+                return ContentHelper::resolveRoute($route);
+            }),
         ];
     }
 

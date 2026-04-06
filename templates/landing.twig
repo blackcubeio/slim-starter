@@ -6,12 +6,12 @@
 <main class="mx-auto max-w-screen-xl px-6 lg:px-10 py-10">
 
 {% if hero %}
-    {% include 'widgets/' ~ hero.type ~ '.twig' with {elastic: hero.elastic} only %}
+    {% include 'widgets/' ~ hero.type ~ '.twig' with hero|merge({locale: locale|default('en')}) only %}
 {% endif %}
 
     <div class="mt-8 space-y-6">
 {% for bloc in blocs %}
-        {% include 'widgets/' ~ bloc.type ~ '.twig' with bloc only %}
+        {% include 'widgets/' ~ bloc.type ~ '.twig' with bloc|merge({locale: locale|default('en')}) only %}
 {% endfor %}
     </div>
 
