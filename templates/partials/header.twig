@@ -12,7 +12,7 @@
         <div class="flex items-center gap-2">
             <button class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm text-secondary-400 dark:text-secondary-500 border border-secondary-200 dark:border-secondary-700 rounded-lg hover:border-secondary-300 dark:hover:border-secondary-600 bg-secondary-50 dark:bg-secondary-800 min-w-48">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <span>{{ locale|default('en') == 'fr' ? 'Rechercher...' : 'Search...' }}</span>
+                <span>Rechercher…</span>
                 <kbd class="ml-auto text-xs font-mono text-secondary-400 dark:text-secondary-500 border border-secondary-200 dark:border-secondary-600 rounded px-1.5 py-0.5">&#8984;K</kbd>
             </button>
 {% for translation in translations|default([]) %}

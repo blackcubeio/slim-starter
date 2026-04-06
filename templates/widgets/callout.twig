@@ -6,7 +6,7 @@
 <div class="p-8 space-y-4">
 <div class="rounded-lg border-l-4 {{ outerClass }} p-4">
     <div class="flex items-start gap-3">
-        {{ svgMap[level] ?? svgMap['info']|raw }}
+        {{ (svgMap[level] ?? svgMap['info'])|raw }}
         <div>
             {% if elastic.title is defined and elastic.title %}
             <p class="font-semibold {{ titleClass }} text-sm mb-1">
@@ -14,9 +14,7 @@
             </p>
             {% endif %}
             {% if elastic.description is defined and elastic.description %}
-            <p class="{{ descriptionClass }} text-sm leading-relaxed">
-                {{ elastic.description|quill_clean }}
-            </p>
+            <div class="{{ descriptionClass }} text-sm leading-relaxed">{{ elastic.description|quill_clean }}</div>
             {% endif %}
         </div>
     </div>
