@@ -40,6 +40,7 @@ final class ContactHandler implements RequestHandlerInterface
                 'homeUrl' => ContentHelper::getHomeUrl($locale),
                 'navItems' => ContentHelper::getNavItems($locale),
                 'footerGroups' => ContentHelper::getFooterGroups($locale),
+                'sidebarGroups' => ContentHelper::getSidebarGroups($locale),
                 'translations' => ContentHelper::getTranslations($this->element),
                 'xeo' => $request->getAttribute('xeo'),
                 'jsonLds' => $request->getAttribute('jsonLds', []),

@@ -135,6 +135,37 @@
 
         nodes.forEach(function(node){observer.observe(node);});
     })();
+
+    (function(){
+        var btn=document.getElementById('mobile-menu-btn');
+        var drawer=document.getElementById('mobile-drawer');
+        var panel=document.getElementById('mobile-panel');
+        var backdrop=document.getElementById('mobile-backdrop');
+        var closeBtn=document.getElementById('mobile-close');
+        if(!btn||!drawer||!panel)return;
+        var isOpen=false;
+        function open(){
+            if(isOpen)return;
+            isOpen=true;
+            drawer.classList.remove('hidden');
+            requestAnimationFrame(function(){
+                panel.classList.add('translate-x-0');
+                panel.classList.remove('-translate-x-full');
+                if(backdrop){backdrop.classList.remove('opacity-0');backdrop.classList.add('opacity-100');}
+            });
+        }
+        function close(){
+            if(!isOpen)return;
+            isOpen=false;
+            panel.classList.add('-translate-x-full');
+            panel.classList.remove('translate-x-0');
+            if(backdrop){backdrop.classList.remove('opacity-100');backdrop.classList.add('opacity-0');}
+            panel.addEventListener('transitionend',function h(){panel.removeEventListener('transitionend',h);drawer.classList.add('hidden');});
+        }
+        btn.addEventListener('click',function(){isOpen?close():open();});
+        if(backdrop)backdrop.addEventListener('click',close);
+        if(closeBtn)closeBtn.addEventListener('click',close);
+    })();
     </script>
 </body>
 </html>

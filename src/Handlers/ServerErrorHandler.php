@@ -40,6 +40,7 @@ final class ServerErrorHandler implements RequestHandlerInterface
                 'homeUrl' => ContentHelper::getHomeUrl($locale),
                 'navItems' => ContentHelper::getNavItems($locale),
                 'footerGroups' => ContentHelper::getFooterGroups($locale),
+                'sidebarGroups' => ContentHelper::getSidebarGroups($locale),
                 'translations' => [],
                 'xeo' => $request->getAttribute('xeo'),
                 'jsonLds' => $request->getAttribute('jsonLds', []),
