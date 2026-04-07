@@ -15,7 +15,7 @@ return [
 
     'yiisoft/aliases' => [
         'aliases' => [
-            '@root' => dirname(__DIR__, 3),
+            '@root' => dirname(__DIR__, 2),
             '@public' => '@root/www',
             '@assets' => '@public/assets',
             '@baseUrl' => '/',

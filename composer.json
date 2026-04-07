@@ -88,14 +88,15 @@
     "require": {
         "php": "^8.2",
         "ext-json": "*",
-        "blackcube/dboard-bridge": "@dev",
         "blackcube/ssr": "@dev",
         "php-di/php-di": "^7.1",
         "slim/psr7": "^1.8",
         "slim/slim": "^4.15",
         "slim/twig-view": "^3.4",
-        "vlucas/phpdotenv": "^5.6",
-        "yiisoft/db-mysql": "^2.0"
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "suggest": {
+        "blackcube/dboard-bridge": "Install to enable the dboard admin panel"
     },
     "autoload": {
         "psr-4": {
@@ -106,7 +107,7 @@
         "branch-alias": {
             "dev-devel": "1.x-dev"
         },
-        "config-plugin-file": "config/dboard/configuration.php"
+        "config-plugin-file": "dboard/configuration.php"
     },
     "config": {
         "sort-packages": true,

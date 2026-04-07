@@ -6,7 +6,7 @@ if (!class_exists(\Blackcube\DboardBridge\DboardBridge::class)) {
     return [
         'config-plugin' => [],
         'config-plugin-options' => [
-            'source-directory' => 'config/dboard',
+            'source-directory' => 'dboard',
         ],
     ];
 }
@@ -33,6 +33,6 @@ return [
         'routes' => [],
     ],
     'config-plugin-options' => [
-        'source-directory' => 'config/dboard',
+        'source-directory' => 'dboard',
     ],
 ];
