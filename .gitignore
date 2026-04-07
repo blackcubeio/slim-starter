@@ -7,7 +7,7 @@ tests/_output/*
 .DS_Store
 .env
 .env.*
-config/.merge-plan.php
+**/.merge-plan.php
 node_modules
 package-lock.json
 composer.lock
