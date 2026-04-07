@@ -21,9 +21,9 @@
         </h1>
         {% endif %}
         {% if elastic.description is defined and elastic.description %}
-        <p class="text-lg text-primary-100 leading-relaxed max-w-xl mx-auto mb-8">
+        <div class="text-lg text-primary-100 leading-relaxed max-w-xl mx-auto mb-8">
             {{ elastic.description|quill_clean }}
-        </p>
+        </div>
         {% endif %}
         {% if elastic.label is defined and elastic.label %}
         <div class="flex flex-wrap items-center justify-center gap-4">
