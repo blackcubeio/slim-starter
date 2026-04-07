@@ -39,4 +39,11 @@ $app->get('/health', function ($request, $response) {
     return $response;
 });
 
+// Dboard bridge — boot Yii3 sub-app for /dboard routes
+if (class_exists(\Blackcube\DboardSlim\DboardBridge::class)) {
+    $app->any('/dboard[/{path:.*}]', function () {
+        return \Blackcube\DboardSlim\DboardBridge::handle(dirname(__DIR__), debug: true, configDirectory: 'config/dboard');
+    });
+}
+
 $app->run();

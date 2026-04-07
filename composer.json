@@ -44,7 +44,37 @@
         },
         {
             "type": "path",
+            "url": "../oauth2",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
             "url": "../dcore",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../yii-assets",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../yii-bleet",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../yii-bridge-model",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../dboard",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../dboard-slim",
             "options": { "symlink": true }
         },
         {
@@ -58,12 +88,13 @@
     "require": {
         "php": "^8.2",
         "ext-json": "*",
+        "blackcube/dboard-slim": "@dev",
         "blackcube/ssr": "@dev",
         "php-di/php-di": "^7.1",
-        "vlucas/phpdotenv": "^5.6",
         "slim/psr7": "^1.8",
         "slim/slim": "^4.15",
         "slim/twig-view": "^3.4",
+        "vlucas/phpdotenv": "^5.6",
         "yiisoft/db-mysql": "^2.0"
     },
     "autoload": {
@@ -74,11 +105,13 @@
     "extra": {
         "branch-alias": {
             "dev-devel": "1.x-dev"
-        }
+        },
+        "config-plugin-file": "config/dboard/configuration.php"
     },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
+            "yiisoft/config": true
         }
     }
 }

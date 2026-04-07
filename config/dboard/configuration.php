@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+if (!class_exists(\Blackcube\DboardSlim\DboardBridge::class)) {
+    return [
+        'config-plugin' => [],
+        'config-plugin-options' => [
+            'source-directory' => 'config/dboard',
+        ],
+    ];
+}
+
+return [
+    'config-plugin' => [
+        'params' => 'common/params.php',
+        'params-web' => [
+            '$params',
+            'web/params.php',
+        ],
+        'di' => 'common/di/*.php',
+        'di-web' => [
+            '$di',
+            'web/di/*.php',
+        ],
+        'di-delegates' => [],
+        'di-delegates-web' => '$di-delegates',
+        'di-providers' => [],
+        'events' => [],
+        'events-web' => ['$events'],
+        'bootstrap' => [],
+        'bootstrap-web' => '$bootstrap',
+        'routes' => [],
+    ],
+    'config-plugin-options' => [
+        'source-directory' => 'config/dboard',
+    ],
+];
