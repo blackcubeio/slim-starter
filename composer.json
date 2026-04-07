@@ -74,7 +74,7 @@
         },
         {
             "type": "path",
-            "url": "../dboard-slim",
+            "url": "../dboard-bridge",
             "options": { "symlink": true }
         },
         {
@@ -88,7 +88,7 @@
     "require": {
         "php": "^8.2",
         "ext-json": "*",
-        "blackcube/dboard-slim": "@dev",
+        "blackcube/dboard-bridge": "@dev",
         "blackcube/ssr": "@dev",
         "php-di/php-di": "^7.1",
         "slim/psr7": "^1.8",

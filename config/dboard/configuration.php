@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-if (!class_exists(\Blackcube\DboardSlim\DboardBridge::class)) {
+if (!class_exists(\Blackcube\DboardBridge\DboardBridge::class)) {
     return [
         'config-plugin' => [],
         'config-plugin-options' => [
