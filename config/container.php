@@ -6,7 +6,7 @@ use Blackcube\DemoSlim\App;
 use Blackcube\Ssr\Interfaces\RouteProviderInterface;
 use Blackcube\Ssr\Interfaces\SsrRoutingMiddlewareInterface;
 use Blackcube\Ssr\Services\HandlerRegistry;
-use Blackcube\Ssr\SlimSsrRoutingMiddleware;
+use Blackcube\Ssr\PsrSsrRoutingMiddleware;
 use Blackcube\FileProvider\FileProvider;
 use Blackcube\FileProvider\CacheFile;
 use Psr\Container\ContainerInterface;
@@ -24,7 +24,7 @@ use function DI\get;
 $appEnvironment = App::env();
 
 // Blackcube base definitions
-$blackcube = require dirname(__DIR__) . '/vendor/blackcube/ssr/config/slim/definitions.php';
+$blackcube = require dirname(__DIR__) . '/vendor/blackcube/ssr/config/psr/definitions.php';
 
 // App-specific overrides
 $app = [
@@ -55,7 +55,7 @@ $app = [
 
     // SSR middleware
     SsrRoutingMiddlewareInterface::class => function (ContainerInterface $c) {
-        return $c->get(SlimSsrRoutingMiddleware::class)
+        return $c->get(PsrSsrRoutingMiddleware::class)
             ->withExcludedPrefixes('api/')
             ->withXeo()
             ->withMdAlternate();
