@@ -47,16 +47,16 @@ php -S localhost:8080 -t www
 
 ### Container — `config/container.php`
 
-The SSR package provides base definitions in `config/slim/definitions.php`. The app imports them and overrides app-specific values (database, handler paths, file paths, view layer):
+The SSR package provides base definitions in `config/psr/definitions.php`. The app imports them and overrides app-specific values (database, handler paths, file paths, view layer):
 
 ```php
-$blackcube = require dirname(__DIR__) . '/vendor/blackcube/ssr/config/slim/definitions.php';
+$blackcube = require dirname(__DIR__) . '/vendor/blackcube/ssr/config/psr/definitions.php';
 $app = [
     ConnectionInterface::class => function () { /* DB */ },
     RouteProviderInterface::class => autowire(HandlerRegistry::class)
         ->constructorParameter('scanAliases', [dirname(__DIR__) . '/src/Handlers']),
     SsrRoutingMiddlewareInterface::class => function (ContainerInterface $c) {
-        return $c->get(SlimSsrRoutingMiddleware::class)
+        return $c->get(PsrSsrRoutingMiddleware::class)
             ->withExcludedPrefixes('api/')
             ->withXeo()
             ->withMdAlternate();
