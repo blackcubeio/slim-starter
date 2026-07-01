@@ -2,6 +2,16 @@
 
 declare(strict_types=1);
 
+/**
+ * BlocToTwig.php
+ *
+ * PHP Version 8.2
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
 namespace Blackcube\DemoSlim\Helpers;
 
 use Blackcube\ActiveRecord\Elastic\ElasticInterface;

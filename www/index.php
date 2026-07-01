@@ -2,6 +2,16 @@
 
 declare(strict_types=1);
 
+/**
+ * index.php
+ *
+ * PHP Version 8.2
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
 use Blackcube\Ssr\Interfaces\SsrRoutingMiddlewareInterface;
 use DI\ContainerBuilder;
 use Slim\Factory\AppFactory;
