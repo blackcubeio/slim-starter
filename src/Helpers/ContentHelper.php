@@ -28,8 +28,8 @@ final class ContentHelper
 
     public static function applyLocaleCookie(ResponseInterface $response, string $locale): ResponseInterface
     {
-        $cookie = self::LOCALE_COOKIE . '=' . $locale
-            . '; Path=/; HttpOnly; SameSite=Lax; Max-Age=' . (86400 * 365);
+        $cookie = self::LOCALE_COOKIE.'='.$locale
+            .'; Path=/; HttpOnly; SameSite=Lax; Max-Age='.(86400 * 365);
         return $response->withAddedHeader('Set-Cookie', $cookie);
     }
 
@@ -44,7 +44,7 @@ final class ContentHelper
         }
         $link = $slug->getLink();
         return $link->isTemplated()
-            ? '/' . ltrim($slug->getPath(), '/')
+            ? '/'.ltrim($slug->getPath(), '/')
             : $link->getHref();
     }
 

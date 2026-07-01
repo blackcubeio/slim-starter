@@ -45,7 +45,7 @@ final class BlocToTwig
         $widgets = [];
 
         foreach ($merged as $item) {
-            if (is_array($item)) {
+            if (is_array($item) === true) {
                 $type = self::getSchemaName($item[0]);
                 if ($type === null) {
                     continue;
@@ -61,7 +61,7 @@ final class BlocToTwig
                     }
                 }
                 $elastics = array_map(fn(ElasticInterface $e) => $e->getElasticValues(), $item);
-                $widgets[] = ['type' => $type . 's', 'elastics' => $elastics, 'header' => $header];
+                $widgets[] = ['type' => $type.'s', 'elastics' => $elastics, 'header' => $header];
             } else {
                 $entry = self::convert($item);
                 if ($entry !== null) {

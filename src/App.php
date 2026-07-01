@@ -21,14 +21,12 @@ final class App
         return self::$instance;
     }
 
-    // --- App ---
 
     public function isDebug(): bool
     {
         return $this->getBool('APP_DEBUG');
     }
 
-    // --- Database ---
 
     public function isDbEnabled(): bool
     {
@@ -77,14 +75,12 @@ final class App
         return $this->getString('DB_PASSWORD');
     }
 
-    // --- SSR ---
 
     public function getHandlersPath(): string
     {
-        return $this->getString('HANDLERS_PATH', dirname(__DIR__) . '/src/Handlers');
+        return $this->getString('HANDLERS_PATH', dirname(__DIR__).'/src/Handlers');
     }
 
-    // --- Primitives typees ---
 
     private function getString(string $key, ?string $default = null): ?string
     {
@@ -93,7 +89,7 @@ final class App
 
     private function getBool(string $key, bool $default = false): bool
     {
-        if (!isset($_ENV[$key])) {
+        if (isset($_ENV[$key]) === false) {
             return $default;
         }
         return in_array(strtolower($_ENV[$key]), ['true', '1', 'yes'], true);
@@ -101,7 +97,7 @@ final class App
 
     private function getInt(string $key, int $default = 0): int
     {
-        if (!isset($_ENV[$key])) {
+        if (isset($_ENV[$key]) === false) {
             return $default;
         }
         return (int)$_ENV[$key];
