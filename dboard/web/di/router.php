@@ -2,6 +2,16 @@
 
 declare(strict_types=1);
 
+/**
+ * router.php
+ *
+ * PHP Version 8.2
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
 use Yiisoft\Injector\Injector;
 use Yiisoft\Router\FastRoute\UrlMatcher;
 use Yiisoft\Router\UrlMatcherInterface;

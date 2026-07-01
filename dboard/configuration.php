@@ -2,7 +2,16 @@
 
 declare(strict_types=1);
 
-if (!class_exists(\Blackcube\DboardBridge\DboardBridge::class)) {
+/**
+ * configuration.php
+ *
+ * PHP Version 8.2
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+if (class_exists(\Blackcube\DboardBridge\DboardBridge::class) === false) {
     return [
         'config-plugin' => [],
         'config-plugin-options' => [

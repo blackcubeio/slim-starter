@@ -2,6 +2,16 @@
 
 declare(strict_types=1);
 
+/**
+ * db.php
+ *
+ * PHP Version 8.2
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
 use Blackcube\DemoSlim\App;
 use Yiisoft\Db\Cache\SchemaCache;
 use Yiisoft\Db\Connection\ConnectionInterface;

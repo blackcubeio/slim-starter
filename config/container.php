@@ -2,6 +2,16 @@
 
 declare(strict_types=1);
 
+/**
+ * container.php
+ *
+ * PHP Version 8.2
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
 use Blackcube\DemoSlim\App;
 use Blackcube\Ssr\Interfaces\RouteProviderInterface;
 use Blackcube\Ssr\Interfaces\SsrRoutingMiddlewareInterface;
@@ -23,18 +33,14 @@ use function DI\get;
 
 $appEnvironment = App::env();
 
-// Blackcube base definitions
-$blackcube = require dirname(__DIR__) . '/vendor/blackcube/ssr/config/psr/definitions.php';
+$blackcube = require dirname(__DIR__).'/vendor/blackcube/ssr/config/psr/definitions.php';
 
-// App-specific overrides
 $app = [
-    // PSR-17 factories
     ResponseFactoryInterface::class => autowire(\Slim\Psr7\Factory\ResponseFactory::class),
     \Psr\Http\Message\StreamFactoryInterface::class => autowire(\Slim\Psr7\Factory\StreamFactory::class),
     \Psr\Http\Message\UriFactoryInterface::class => autowire(\Slim\Psr7\Factory\UriFactory::class),
     \Psr\Http\Message\ServerRequestFactoryInterface::class => autowire(\Slim\Psr7\Factory\ServerRequestFactory::class),
 
-    // Database
     Driver::class => create()
         ->constructor(
             $appEnvironment->getDbDsn(),
@@ -48,12 +54,10 @@ $app = [
         ->constructorParameter('driver', get(Driver::class))
         ->constructorParameter('schemaCache', get(SchemaCache::class)),
 
-    // Handler registry
     RouteProviderInterface::class => autowire(HandlerRegistry::class)
         ->constructorParameter('scanAttributes', true)
-        ->constructorParameter('scanAliases', [dirname(__DIR__) . '/src/Handlers']),
+        ->constructorParameter('scanAliases', [dirname(__DIR__).'/src/Handlers']),
 
-    // SSR middleware
     SsrRoutingMiddlewareInterface::class => function (ContainerInterface $c) {
         return $c->get(PsrSsrRoutingMiddleware::class)
             ->withExcludedPrefixes('api/')
@@ -61,22 +65,19 @@ $app = [
             ->withMdAlternate();
     },
 
-    // FileProvider
     FileProvider::class => autowire()
         ->constructorParameter('filesystems', [
-            '@blfs' => ['type' => 'local', 'path' => dirname(__DIR__) . '/data'],
-            '@bltmp' => ['type' => 'local', 'path' => dirname(__DIR__) . '/runtime/tmp'],
+            '@blfs' => ['type' => 'local', 'path' => dirname(__DIR__).'/data'],
+            '@bltmp' => ['type' => 'local', 'path' => dirname(__DIR__).'/runtime/tmp'],
         ])
         ->constructorParameter('defaultAlias', '@blfs'),
 
-    // CacheFile
     CacheFile::class => autowire()
-        ->constructorParameter('cachePath', dirname(__DIR__) . '/www/assets')
+        ->constructorParameter('cachePath', dirname(__DIR__).'/www/assets')
         ->constructorParameter('cacheUrl', '/assets'),
 
-    // Twig
     Twig::class => function () {
-        $twig = Twig::create(dirname(__DIR__) . '/templates');
+        $twig = Twig::create(dirname(__DIR__).'/templates');
         $twig->getEnvironment()->addExtension(new \Blackcube\DemoSlim\Twig\BlackcubeExtension());
         return $twig;
     },

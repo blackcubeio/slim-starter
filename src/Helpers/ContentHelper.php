@@ -2,6 +2,16 @@
 
 declare(strict_types=1);
 
+/**
+ * ContentHelper.php
+ *
+ * PHP Version 8.2
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
 namespace Blackcube\DemoSlim\Helpers;
 
 use Blackcube\Dcore\Entities\Content;
@@ -28,8 +38,8 @@ final class ContentHelper
 
     public static function applyLocaleCookie(ResponseInterface $response, string $locale): ResponseInterface
     {
-        $cookie = self::LOCALE_COOKIE . '=' . $locale
-            . '; Path=/; HttpOnly; SameSite=Lax; Max-Age=' . (86400 * 365);
+        $cookie = self::LOCALE_COOKIE.'='.$locale
+            .'; Path=/; HttpOnly; SameSite=Lax; Max-Age='.(86400 * 365);
         return $response->withAddedHeader('Set-Cookie', $cookie);
     }
 
@@ -44,7 +54,7 @@ final class ContentHelper
         }
         $link = $slug->getLink();
         return $link->isTemplated()
-            ? '/' . ltrim($slug->getPath(), '/')
+            ? '/'.ltrim($slug->getPath(), '/')
             : $link->getHref();
     }
 
