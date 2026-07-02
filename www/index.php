@@ -12,6 +12,7 @@ declare(strict_types=1);
  * @link https://www.blackcube.io
  */
 
+use Blackcube\Graphql\Middlewares\PsrGraphqlMiddleware;
 use Blackcube\Ssr\Interfaces\SsrRoutingMiddlewareInterface;
 use DI\ContainerBuilder;
 use Slim\Factory\AppFactory;
@@ -36,6 +37,9 @@ $app->addRoutingMiddleware();
 
 // SSR middleware (runs before Slim routing — LIFO order)
 $app->add($container->get(SsrRoutingMiddlewareInterface::class));
+
+// GraphQL endpoint middleware (answers POST /api/graphql)
+$app->add($container->get(PsrGraphqlMiddleware::class));
 
 // Twig middleware
 $app->add(TwigMiddleware::createFromContainer($app, Twig::class));
