@@ -26,7 +26,7 @@ use Slim\Psr7\Response;
 use Slim\Views\Twig;
 
 #[RoutingHandler(route: 'landing')]
-final class LandingHandler implements RequestHandlerInterface
+class LandingHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly Twig $twig,

@@ -21,7 +21,7 @@ use Blackcube\Dcore\Helpers\Element;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
-final class ContentHelper
+class ContentHelper
 {
     private const LOCALE_COOKIE = 'bl_locale';
     private const DEFAULT_LOCALE = 'en';

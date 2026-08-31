@@ -24,7 +24,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Slim\Psr7\Response;
 
 #[RoutingHandler(route: 'redirect-lang')]
-final class RedirectLangHandler implements RequestHandlerInterface
+class RedirectLangHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly Content|Tag $element,

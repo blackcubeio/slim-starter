@@ -16,7 +16,7 @@ namespace Blackcube\DemoSlim;
 
 use Dotenv\Dotenv;
 
-final class App
+class App
 {
     private static ?self $instance = null;
 

@@ -17,7 +17,7 @@ namespace Blackcube\DemoSlim\Helpers;
 use Blackcube\ActiveRecord\Elastic\ElasticInterface;
 use Blackcube\Dcore\Entities\ElasticSchema;
 
-final class BlocToTwig
+class BlocToTwig
 {
     public static function getSchemaName(ElasticInterface $elastic): ?string
     {

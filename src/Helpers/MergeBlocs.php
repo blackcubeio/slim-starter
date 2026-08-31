@@ -19,7 +19,7 @@ use Blackcube\ActiveRecord\Elastic\ElasticInterface;
 /**
  * Groups consecutive blocs that share the same elasticSchemaId and have the group flag set.
  */
-final class MergeBlocs
+class MergeBlocs
 {
     /**
      * @param ElasticInterface[] $blocs
