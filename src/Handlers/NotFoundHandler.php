@@ -26,7 +26,7 @@ use Slim\Psr7\Response;
 use Slim\Views\Twig;
 
 #[RoutingHandler(route: 'not-found', errorCode: 404)]
-final class NotFoundHandler implements RequestHandlerInterface
+class NotFoundHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly Twig $twig,

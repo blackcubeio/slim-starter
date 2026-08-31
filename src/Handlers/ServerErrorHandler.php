@@ -26,7 +26,7 @@ use Slim\Psr7\Response;
 use Slim\Views\Twig;
 
 #[RoutingHandler(route: 'server-error', errorCodesRange: [500, 599])]
-final class ServerErrorHandler implements RequestHandlerInterface
+class ServerErrorHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly Twig $twig,

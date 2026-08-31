@@ -21,7 +21,7 @@ use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-final class BlackcubeExtension extends AbstractExtension
+class BlackcubeExtension extends AbstractExtension
 {
     public function getFunctions(): array
     {
