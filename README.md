@@ -6,7 +6,7 @@ Demonstration application for [Blackcube CMS](https://www.blackcube.io) on Slim 
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.4+
 - MySQL / MariaDB
 - Composer
 

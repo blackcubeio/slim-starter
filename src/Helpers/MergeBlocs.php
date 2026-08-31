@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * MergeBlocs.php
  *
- * PHP Version 8.3+
+ * PHP Version 8.4
  *
  * @copyright 2010-2026 Philippe Gaultier
  * @license https://www.blackcube.io/license

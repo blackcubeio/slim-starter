@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * App.php
  *
- * PHP Version 8.2
+ * PHP Version 8.4
  *
  * @copyright 2010-2026 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
