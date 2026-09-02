@@ -99,7 +99,7 @@
         "slim/psr7": "^1.8",
         "slim/slim": "^4.15",
         "slim/twig-view": "^3.4",
-        "vlucas/phpdotenv": "^5.6"
+        "vlucas/phpdotenv": "^5.7"
     },
     "suggest": {
         "blackcube/dboard-bridge": "Install to enable the dboard admin panel"
