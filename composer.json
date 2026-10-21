@@ -59,7 +59,12 @@
         },
         {
             "type": "path",
-            "url": "../yii-bleet",
+            "url": "../bleet",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../resumable",
             "options": { "symlink": true }
         },
         {
@@ -91,7 +96,7 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "php": "^8.4",
+        "php": "^8.2",
         "ext-json": "*",
         "blackcube/graphql": "@dev",
         "blackcube/ssr": "@dev",
@@ -119,6 +124,9 @@
         "sort-packages": true,
         "allow-plugins": {
             "yiisoft/config": true
+        },
+        "platform": {
+            "php": "8.2"
         }
     }
 }
