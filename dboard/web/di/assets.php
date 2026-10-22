@@ -18,7 +18,17 @@ use Yiisoft\Assets\AssetLoader;
 use Yiisoft\Assets\AssetLoaderInterface;
 use Yiisoft\Definitions\Reference;
 
+/** @var array $params */
+
 return [
+    AssetLoader::class => [
+        '__construct()' => [
+            'appendTimestamp' => $params['yiisoft/assets']['assetLoader']['appendTimestamp'],
+            'assetMap' => $params['yiisoft/assets']['assetLoader']['assetMap'],
+            'basePath' => $params['yiisoft/assets']['assetLoader']['basePath'],
+            'baseUrl' => $params['yiisoft/assets']['assetLoader']['baseUrl'],
+        ],
+    ],
     AssetLoaderInterface::class => [
         'class' => ManifestAssetLoader::class,
         '__construct()' => [
