@@ -21,8 +21,10 @@ use Yiisoft\Yii\View\Renderer\CsrfViewInjection;
 
 return [
     'yiisoft/assets' => [
-        'basePath' => '@assets',
-        'baseUrl' => '@assetsUrl',
+        'assetLoader' => [
+            'basePath' => '@assets',
+            'baseUrl' => '@assetsUrl',
+        ],
     ],
 
     'yiisoft/view' => [
