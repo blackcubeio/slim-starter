@@ -54,7 +54,7 @@
         },
         {
             "type": "path",
-            "url": "../yii-assets",
+            "url": "../assets",
             "options": { "symlink": true }
         },
         {
