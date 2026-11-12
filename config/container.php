@@ -13,9 +13,9 @@ declare(strict_types=1);
  */
 
 use Blackcube\DemoSlim\App;
-use Blackcube\Ssr\Interfaces\RouteProviderInterface;
+use Blackcube\Dcore\Interfaces\SsrRouteProviderInterface;
 use Blackcube\Ssr\Interfaces\SsrRoutingMiddlewareInterface;
-use Blackcube\Ssr\Services\HandlerRegistry;
+use Blackcube\Ssr\Services\SsrRouteProvider;
 use Blackcube\Ssr\PsrSsrRoutingMiddleware;
 use Blackcube\FileProvider\FileProvider;
 use Blackcube\FileProvider\CacheFile;
@@ -54,7 +54,7 @@ $app = [
         ->constructorParameter('driver', get(Driver::class))
         ->constructorParameter('schemaCache', get(SchemaCache::class)),
 
-    RouteProviderInterface::class => autowire(HandlerRegistry::class)
+    SsrRouteProviderInterface::class => autowire(SsrRouteProvider::class)
         ->constructorParameter('scanAttributes', true)
         ->constructorParameter('scanAliases', [dirname(__DIR__).'/src/Handlers']),
 

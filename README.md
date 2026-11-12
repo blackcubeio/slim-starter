@@ -53,7 +53,7 @@ The SSR package provides base definitions in `config/psr/definitions.php`. The a
 $blackcube = require dirname(__DIR__) . '/vendor/blackcube/ssr/config/psr/definitions.php';
 $app = [
     ConnectionInterface::class => function () { /* DB */ },
-    RouteProviderInterface::class => autowire(HandlerRegistry::class)
+    SsrRouteProviderInterface::class => autowire(SsrRouteProvider::class)
         ->constructorParameter('scanAliases', [dirname(__DIR__) . '/src/Handlers']),
     SsrRoutingMiddlewareInterface::class => function (ContainerInterface $c) {
         return $c->get(PsrSsrRoutingMiddleware::class)
