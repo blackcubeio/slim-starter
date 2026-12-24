@@ -53,7 +53,7 @@ The SSR package provides base definitions in `config/psr/definitions.php`. The a
 $blackcube = require dirname(__DIR__) . '/vendor/blackcube/ssr/config/psr/definitions.php';
 $app = [
     ConnectionInterface::class => function () { /* DB */ },
-    RouteProviderInterface::class => autowire(HandlerRegistry::class)
+    SsrRouteProviderInterface::class => autowire(SsrRouteProvider::class)
         ->constructorParameter('scanAliases', [dirname(__DIR__) . '/src/Handlers']),
     SsrRoutingMiddlewareInterface::class => function (ContainerInterface $c) {
         return $c->get(PsrSsrRoutingMiddleware::class)
@@ -90,7 +90,7 @@ Place handler classes in `src/Handlers/`:
 
 ```php
 #[RoutingHandler(route: 'article')]
-final class ArticleHandler implements RequestHandlerInterface
+class ArticleHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly Twig $twig,
@@ -111,10 +111,10 @@ The CMS entity and DI services are injected in the constructor. The request is p
 
 ```php
 #[RoutingHandler(route: 'not-found', errorCode: 404)]
-final class NotFoundHandler implements RequestHandlerInterface { }
+class NotFoundHandler implements RequestHandlerInterface { }
 
 #[RoutingHandler(route: 'server-error', errorCodesRange: [500, 599])]
-final class ServerErrorHandler implements RequestHandlerInterface { }
+class ServerErrorHandler implements RequestHandlerInterface { }
 ```
 
 ## Special routes
