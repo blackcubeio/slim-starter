@@ -52,7 +52,8 @@ DB_PASSWORD=myapp
 
 This starter does not create the tables: they are the ones the migrations of `blackcube/dcore` create. The
 [Yii starter](https://github.com/blackcubeio/starter) creates them and imports a sample content (`php yii.php migrate:up`,
-`php yii.php app:seed`); this starter then reads the same database.
+`php yii.php app:seed`); this starter then reads the same database. The files of the content (images, icons) are read
+from `data/`: copy there the content of the `data/files` directory of the Yii starter.
 
 Start the dev server:
 
