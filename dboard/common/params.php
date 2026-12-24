@@ -3,11 +3,7 @@
 declare(strict_types=1);
 
 /**
- * params.php
- *
- * PHP Version 8.4
- *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -52,8 +48,8 @@ return [
         'oauth2' => [
             'issuer' => 'dboard',
             'algorithm' => 'RS256',
-            'publicKey' => file_get_contents(dirname(__DIR__).'/keys/public.pem'),
-            'privateKey' => file_get_contents(dirname(__DIR__).'/keys/private.pem'),
+            'rsPublicKey' => dirname(__DIR__) . '/keys/public.pem',
+            'rsPrivateKey' => dirname(__DIR__) . '/keys/private.pem',
         ],
     ],
 

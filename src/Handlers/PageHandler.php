@@ -3,11 +3,7 @@
 declare(strict_types=1);
 
 /**
- * ArticleHandler.php
- *
- * PHP Version 8.4
- *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -25,8 +21,8 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Slim\Psr7\Response;
 use Slim\Views\Twig;
 
-#[RoutingHandler(route: 'article')]
-class ArticleHandler implements RequestHandlerInterface
+#[RoutingHandler(route: 'page')]
+class PageHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly Twig $twig,
@@ -41,7 +37,7 @@ class ArticleHandler implements RequestHandlerInterface
 
         $response = $this->twig->render(
             new Response(),
-            'article.twig',
+            'page.twig',
             [
                 'element' => $this->element,
                 'locale' => $locale,

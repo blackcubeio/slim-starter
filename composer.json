@@ -21,85 +21,13 @@
             "email": "philippe@blackcube.io"
         }
     ],
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../injector",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../magic-compose",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../active-record",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../fileprovider",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../oauth2",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../dcore",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../assets",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../bleet",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../resumable",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../yii-bridge-model",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../dboard",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../dboard-bridge",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../ssr",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../graphql",
-            "options": { "symlink": true }
-        }
-    ],
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
         "php": "^8.2",
         "ext-json": "*",
-        "blackcube/graphql": "@dev",
-        "blackcube/ssr": "@dev",
+        "blackcube/graphql": "^2.0",
+        "blackcube/ssr": "^2.0",
         "php-di/php-di": "^7.1",
         "slim/psr7": "^1.8",
         "slim/slim": "^4.15",
@@ -116,7 +44,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-devel": "1.x-dev"
+            "dev-devel": "2.x-dev"
         },
         "config-plugin-file": "dboard/configuration.php"
     },
