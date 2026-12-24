@@ -48,8 +48,8 @@ return [
         'oauth2' => [
             'issuer' => 'dboard',
             'algorithm' => 'RS256',
-            'publicKey' => file_get_contents(dirname(__DIR__).'/keys/public.pem'),
-            'privateKey' => file_get_contents(dirname(__DIR__).'/keys/private.pem'),
+            'rsPublicKey' => dirname(__DIR__) . '/keys/public.pem',
+            'rsPrivateKey' => dirname(__DIR__) . '/keys/private.pem',
         ],
     ],
 

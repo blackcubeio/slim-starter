@@ -4,10 +4,31 @@ Demonstration application for [Blackcube CMS](https://www.blackcube.io) on Slim 
 
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE.md)
 
+## What this is
+
+A **starter** — a point of departure, not a framework to follow.
+
+Blackcube gives you **content**: structured entities ([dcore](https://github.com/blackcubeio/dcore)) and routing that hands each public URL to your code ([ssr](https://github.com/blackcubeio/ssr)). It ships no theme and no templates.
+
+Everything under `src/` and `templates/` — handlers, helpers, Twig templates — is just **one example** of how to render that content. **Modify it, replace it, or throw it away**: the content comes from Blackcube, every choice about how to display it is yours.
+
+## What's included
+
+| Handler | Route | Role |
+|---|---|---|
+| `LandingHandler` | `landing` | landing page |
+| `PageHandler` | `page` | content page |
+| `ContactHandler` | `contact` | contact page |
+| `NotFoundHandler` | `not-found` | 404 error page |
+| `ServerErrorHandler` | `server-error` | 5xx error page |
+| `RedirectLangHandler` | `redirect-lang` | language redirect at the root (`/` -> `/fr`) |
+
+The contact page shows its form; the form is not processed.
+
 ## Requirements
 
-- PHP 8.4+
-- MySQL / MariaDB
+- PHP 8.2+
+- MySQL / MariaDB: the database of a Blackcube CMS, with its tables and its content
 - Composer
 
 ## Installation
@@ -29,11 +50,30 @@ DB_USER=myapp
 DB_PASSWORD=myapp
 ```
 
+This starter does not create the tables: they are the ones the migrations of `blackcube/dcore` create. The
+[Yii starter](https://github.com/blackcubeio/starter) creates them and imports a sample content (`php yii.php migrate:up`,
+`php yii.php app:seed`); this starter then reads the same database.
+
 Start the dev server:
 
 ```bash
-php -S localhost:8080 -t www
+php -S localhost:8080 -t www www/index.php
 ```
+
+## Administration
+
+The dboard admin panel runs inside the application through `blackcube/dboard-bridge`:
+
+```bash
+composer require blackcube/dboard-bridge
+```
+
+It is then served under `/dboard`, with the configuration of the `dboard/` directory. The oauth2 keys are generated on
+first use in `dboard/keys/`; to bring your own, drop `public.pem` and `private.pem` there.
+
+## GraphQL
+
+`POST /api/graphql` is answered by `blackcube/graphql`.
 
 ## Stack
 
