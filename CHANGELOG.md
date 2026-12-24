@@ -15,3 +15,8 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - `.env.example`.
+
+### Fixed
+
+- The PHP built-in server (`php -S localhost:8080 -t www www/index.php`) serves the files of `www/` and the urls with a
+  dot (`/sitemap.xml`, `/page.md`).
