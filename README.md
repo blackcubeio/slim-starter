@@ -84,13 +84,13 @@ $app->addErrorMiddleware(true, true, true);
 
 ## Handlers
 
-A handler renders CMS content. The SSR middleware resolves the handler via the Type's `handler` field: a Type with `handler: 'article'` dispatches to the class carrying `#[RoutingHandler(route: 'article')]`.
+A handler renders CMS content. The SSR middleware resolves the handler via the Type's `handler` field: a Type with `handler: 'page'` dispatches to the class carrying `#[RoutingHandler(route: 'page')]`.
 
 Place handler classes in `src/Handlers/`:
 
 ```php
-#[RoutingHandler(route: 'article')]
-class ArticleHandler implements RequestHandlerInterface
+#[RoutingHandler(route: 'page')]
+class PageHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly Twig $twig,
