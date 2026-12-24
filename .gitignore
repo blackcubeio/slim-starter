@@ -7,10 +7,12 @@ tests/_output/*
 .DS_Store
 .env
 .env.*
+!.env.example
 **/.merge-plan.php
 node_modules
 package-lock.json
-composer.lock
 www/assets
 runtime/
-data/
+data/*
+!data/.gitkeep
+dboard/keys/*.pem
