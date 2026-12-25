@@ -3,11 +3,7 @@
 declare(strict_types=1);
 
 /**
- * MergeBlocs.php
- *
- * PHP Version 8.3+
- *
- * @copyright 2010-2026 Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -19,7 +15,7 @@ use Blackcube\ActiveRecord\Elastic\ElasticInterface;
 /**
  * Groups consecutive blocs that share the same elasticSchemaId and have the group flag set.
  */
-final class MergeBlocs
+class MergeBlocs
 {
     /**
      * @param ElasticInterface[] $blocs

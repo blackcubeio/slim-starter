@@ -1,0 +1,26 @@
+<div class="p-8 rounded-xl bg-secondary-50 dark:bg-secondary-800/30">
+    {% if elastic.description is defined and elastic.description %}
+    <div class="text-secondary-700 dark:text-secondary-300 leading-relaxed mb-6">
+        {{ elastic.description|quill_clean }}
+    </div>
+    {% endif %}
+    <div class="space-y-4 max-w-md">
+        <div class="h-10 rounded-lg border border-secondary-300 dark:border-secondary-600 bg-white dark:bg-secondary-800 flex items-center px-3">
+            <span class="text-sm text-secondary-400 font-mono">formulaire de contact</span>
+        </div>
+        <div class="h-24 rounded-lg border border-secondary-300 dark:border-secondary-600 bg-white dark:bg-secondary-800 flex items-start p-3">
+            <span class="text-sm text-secondary-400 font-mono">message</span>
+        </div>
+        <button class="px-5 py-2.5 text-sm font-semibold text-white bg-primary-700 dark:bg-primary-600 rounded-lg">Envoyer</button>
+    </div>
+    {% if (elastic.successTitle is defined and elastic.successTitle) or (elastic.successDescription is defined and elastic.successDescription) %}
+    <div class="mt-6 p-4 rounded-lg border border-dashed border-success-300 dark:border-success-700 bg-success-50 dark:bg-success-900/20">
+        {% if elastic.successTitle is defined and elastic.successTitle %}
+        <p class="font-semibold text-success-800 dark:text-success-300 text-sm">{{ elastic.successTitle }}</p>
+        {% endif %}
+        {% if elastic.successDescription is defined and elastic.successDescription %}
+        <div class="text-success-700 dark:text-success-400 text-sm mt-1">{{ elastic.successDescription|quill_clean }}</div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>

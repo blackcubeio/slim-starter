@@ -1,0 +1,15 @@
+{% set level = elastic.level ?? 2 %}
+{% set heading = 'h' ~ level %}
+{% set headingClass = {2: 'text-2xl', 3: 'text-xl', 4: 'text-lg', 5: 'text-base', 6: 'text-sm'}[level] ?? 'text-2xl' %}
+<div class="p-4">
+    {% if elastic.title is defined and elastic.title %}
+    <{{ heading }} class="{{ headingClass }} font-bold text-primary-900 dark:text-white tracking-tight mb-3">
+        {{ elastic.title }}
+    </{{ heading }}>
+    {% endif %}
+    {% if elastic.description is defined and elastic.description %}
+    <div class="text-secondary-600 dark:text-secondary-400 leading-relaxed">
+        {{ elastic.description|raw }}
+    </div>
+    {% endif %}
+</div>

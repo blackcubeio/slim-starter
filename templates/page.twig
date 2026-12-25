@@ -1,0 +1,76 @@
+{% extends "layout.twig" %}
+
+{% block body %}
+{% include 'partials/header.twig' %}
+
+<!-- LAYOUT 3 COLONNES -->
+<div class="mx-auto flex">
+
+    <!-- LEFT NAV -->
+    <aside class="hidden lg:block w-64 shrink-0 sticky top-16 h-nav overflow-y-auto border-r border-secondary-200 dark:border-secondary-700 p-4">
+        <nav class="space-y-6 text-sm">
+{% for group in sidebarGroups|default([]) %}
+            <div>
+{% if group.url %}
+                <a href="{{ group.url }}" class="block font-semibold text-primary-900 dark:text-white mb-2 hover:text-primary-700 dark:hover:text-primary-400">{{ group.name }}</a>
+{% else %}
+                <h3 class="font-semibold text-primary-900 dark:text-white mb-2">{{ group.name }}</h3>
+{% endif %}
+                <div class="space-y-0.5">
+{% for item in group.items %}
+                    <a href="{{ item.url }}" class="block px-3 py-1.5 rounded-md text-secondary-600 dark:text-secondary-400 hover:bg-secondary-100 dark:hover:bg-secondary-800">{{ item.name }}</a>
+{% endfor %}
+                </div>
+            </div>
+{% endfor %}
+        </nav>
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 min-w-0 px-6 lg:px-10 py-10">
+
+        {% if hero %}
+            {% include 'widgets/' ~ hero.type ~ '.twig' with hero|merge({locale: locale|default('en')}) only %}
+        {% endif %}
+        <div class="mt-8 space-y-6">
+        {% for bloc in blocs %}
+            {% include 'widgets/' ~ bloc.type ~ '.twig' with bloc|merge({locale: locale|default('en')}) only %}
+        {% endfor %}
+        </div>
+
+{% set prev = prevNext.prev|default(null) %}
+{% set next = prevNext.next|default(null) %}
+{% if prev or next %}
+        <nav class="flex gap-4 pt-8 border-t border-secondary-200 dark:border-secondary-700">
+{% if prev %}
+            <a href="{{ prev.url }}" class="group basis-1/2 shrink-0 flex flex-col items-start p-4 rounded-lg border border-secondary-200 dark:border-secondary-700 hover:border-primary-300 dark:hover:border-primary-600 hover:bg-primary-50/50 dark:hover:bg-primary-900/20 transition-colors mr-auto">
+                <span class="text-xs text-secondary-400 dark:text-secondary-500 mb-1 flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    Previous
+                </span>
+                <span class="text-sm font-semibold text-secondary-900 dark:text-white group-hover:text-primary-700 dark:group-hover:text-primary-400">{{ prev.name }}</span>
+            </a>
+{% endif %}
+{% if next %}
+            <a href="{{ next.url }}" class="group basis-1/2 shrink-0 flex flex-col items-end p-4 rounded-lg border border-secondary-200 dark:border-secondary-700 hover:border-primary-300 dark:hover:border-primary-600 hover:bg-primary-50/50 dark:hover:bg-primary-900/20 transition-colors ml-auto">
+                <span class="text-xs text-secondary-400 dark:text-secondary-500 mb-1 flex items-center gap-1">
+                    Next
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </span>
+                <span class="text-sm font-semibold text-secondary-900 dark:text-white group-hover:text-primary-700 dark:group-hover:text-primary-400">{{ next.name }}</span>
+            </a>
+{% endif %}
+        </nav>
+{% endif %}
+
+    </main>
+
+    <!-- RIGHT NAV — TOC -->
+    <aside class="hidden xl:block w-56 shrink-0 sticky top-16 h-nav overflow-y-auto py-10 pr-4">
+        <nav id="toc"></nav>
+    </aside>
+
+</div>
+
+{% include 'partials/footer.twig' %}
+{% endblock %}

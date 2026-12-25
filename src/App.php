@@ -2,11 +2,17 @@
 
 declare(strict_types=1);
 
+/**
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
 namespace Blackcube\DemoSlim;
 
 use Dotenv\Dotenv;
 
-final class App
+class App
 {
     private static ?self $instance = null;
 
@@ -21,20 +27,28 @@ final class App
         return self::$instance;
     }
 
-    // --- App ---
 
     public function isDebug(): bool
     {
         return $this->getBool('APP_DEBUG');
     }
 
-    // --- Database ---
 
     public function isDbEnabled(): bool
     {
         return $this->getDbUser() !== null
             && $this->getDbPassword() !== null
             && $this->getDbDatabase() !== null;
+    }
+
+    public function getDbDsn(): string
+    {
+        return sprintf('%s:host=%s;dbname=%s;port=%d',
+            $this->getDbDriver(),
+            $this->getDbHost(),
+            $this->getDbDatabase(),
+            $this->getDbPort()
+        );
     }
 
     public function getDbDriver(): string
@@ -67,14 +81,12 @@ final class App
         return $this->getString('DB_PASSWORD');
     }
 
-    // --- SSR ---
 
     public function getHandlersPath(): string
     {
-        return $this->getString('HANDLERS_PATH', dirname(__DIR__) . '/src/Handlers');
+        return $this->getString('HANDLERS_PATH', dirname(__DIR__).'/src/Handlers');
     }
 
-    // --- Primitives typees ---
 
     private function getString(string $key, ?string $default = null): ?string
     {
@@ -83,7 +95,7 @@ final class App
 
     private function getBool(string $key, bool $default = false): bool
     {
-        if (!isset($_ENV[$key])) {
+        if (isset($_ENV[$key]) === false) {
             return $default;
         }
         return in_array(strtolower($_ENV[$key]), ['true', '1', 'yes'], true);
@@ -91,7 +103,7 @@ final class App
 
     private function getInt(string $key, int $default = 0): int
     {
-        if (!isset($_ENV[$key])) {
+        if (isset($_ENV[$key]) === false) {
             return $default;
         }
         return (int)$_ENV[$key];

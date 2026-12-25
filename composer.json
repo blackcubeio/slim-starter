@@ -10,10 +10,10 @@
     "type": "project",
     "license": "BSD-3-Clause",
     "readme": "README.md",
-    "homepage": "https://github.com/blackcubeio/demo-slim",
+    "homepage": "https://github.com/blackcubeio/slim-starter",
     "support": {
-        "issues": "https://github.com/blackcubeio/demo-slim/issues",
-        "source": "https://github.com/blackcubeio/demo-slim"
+        "issues": "https://github.com/blackcubeio/slim-starter/issues",
+        "source": "https://github.com/blackcubeio/slim-starter"
     },
     "authors": [
         {
@@ -21,50 +21,21 @@
             "email": "philippe@blackcube.io"
         }
     ],
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../injector",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../magic-compose",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../active-record",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../fileprovider",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../dcore",
-            "options": { "symlink": true }
-        },
-        {
-            "type": "path",
-            "url": "../ssr",
-            "options": { "symlink": true }
-        }
-    ],
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
         "php": "^8.2",
         "ext-json": "*",
-        "blackcube/ssr": "@dev",
+        "blackcube/graphql": "^2.0",
+        "blackcube/ssr": "^2.0",
         "php-di/php-di": "^7.1",
-        "vlucas/phpdotenv": "^5.6",
         "slim/psr7": "^1.8",
         "slim/slim": "^4.15",
         "slim/twig-view": "^3.4",
-        "yiisoft/db-mysql": "^2.0"
+        "vlucas/phpdotenv": "^5.7"
+    },
+    "suggest": {
+        "blackcube/dboard-bridge": "Install to enable the dboard admin panel"
     },
     "autoload": {
         "psr-4": {
@@ -74,11 +45,16 @@
     "extra": {
         "branch-alias": {
             "dev-devel": "1.x-dev"
-        }
+        },
+        "config-plugin-file": "dboard/configuration.php"
     },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
+            "yiisoft/config": true
+        },
+        "platform": {
+            "php": "8.2"
         }
     }
 }

@@ -1,0 +1,21 @@
+{% set contentImageSrc = elastic.image is defined and elastic.image ? cache_file_scale(elastic.image, 1024) : '' %}
+{% set position = elastic.position ?? 'left' %}
+<div class="p-4 rounded-xl bg-secondary-50 dark:bg-secondary-800/30">
+    <div class="flex flex-col md:flex-row gap-6 items-start">
+        {% if contentImageSrc and position == 'left' %}
+            <div class="md:w-48 shrink-0 rounded-lg overflow-hidden order-first">
+                <img src="{{ contentImageSrc }}" alt="{{ elastic.alt ?? '' }}" class="w-full object-cover">
+            </div>
+        {% endif %}
+        {% if elastic.description is defined and elastic.description %}
+        <div class="flex-1 text-secondary-700 dark:text-secondary-300 leading-relaxed">
+            {{ elastic.description|quill_clean }}
+        </div>
+        {% endif %}
+        {% if contentImageSrc and position == 'right' %}
+            <div class="md:w-48 shrink-0 rounded-lg overflow-hidden">
+                <img src="{{ contentImageSrc }}" alt="{{ elastic.alt ?? '' }}" class="w-full object-cover">
+            </div>
+        {% endif %}
+    </div>
+</div>
