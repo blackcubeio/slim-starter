@@ -44,7 +44,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-devel": "2.x-dev"
+            "dev-devel": "1.x-dev"
         },
         "config-plugin-file": "dboard/configuration.php"
     },
