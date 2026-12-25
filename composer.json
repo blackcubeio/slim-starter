@@ -10,10 +10,10 @@
     "type": "project",
     "license": "BSD-3-Clause",
     "readme": "README.md",
-    "homepage": "https://github.com/blackcubeio/demo-slim",
+    "homepage": "https://github.com/blackcubeio/slim-starter",
     "support": {
-        "issues": "https://github.com/blackcubeio/demo-slim/issues",
-        "source": "https://github.com/blackcubeio/demo-slim"
+        "issues": "https://github.com/blackcubeio/slim-starter/issues",
+        "source": "https://github.com/blackcubeio/slim-starter"
     },
     "authors": [
         {
