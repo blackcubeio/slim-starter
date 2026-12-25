@@ -25,6 +25,9 @@ Everything under `src/` and `templates/` â€” handlers, helpers, Twig templates â
 
 The contact page shows its form; the form is not processed.
 
+`NotFoundHandler` and `ServerErrorHandler` are declared with their templates; `blackcube/ssr` hands an error to such handlers
+under Yii only, so an unknown url gets the error page of Slim.
+
 ## Requirements
 
 - PHP 8.2+
