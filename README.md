@@ -37,7 +37,7 @@ under Yii only, so an unknown url gets the error page of Slim.
 ## Installation
 
 ```bash
-composer create-project blackcube/demo-slim my-project
+composer create-project blackcube/slim-starter my-project
 cd my-project
 cp .env.example .env
 ```
