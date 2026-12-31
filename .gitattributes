@@ -2,3 +2,4 @@
 /codeception.yml  export-ignore
 /.gitattributes   export-ignore
 /yii              export-ignore
+/www/css/app.css  linguist-generated
